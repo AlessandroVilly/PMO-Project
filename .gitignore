@@ -3,6 +3,7 @@
 
 # Latex
 docs/build/aux/
+*_minted*
 *.synctex*
 
 # Eclipse
