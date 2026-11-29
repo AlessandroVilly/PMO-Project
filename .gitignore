@@ -2,7 +2,8 @@
 .vscode/
 
 # Latex
-docs/build/aux/
+docs/project/build/
+*.synctex*
 *_minted*
 *.synctex*
 
