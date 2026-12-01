@@ -28,10 +28,14 @@
 
 % In questa sezione andrà fatta l’analisi dei requisiti e quella del problema, ossia verranno elencate le cose che l’applicazione dovrà fare (requisiti). Nell’analisi dei requisiti dell’applicazione si dovrà spiegare cosa l’applicazione dovrà fare. Non ci si deve concentrare sui particolari problemi, ma esclusivamente su cosa si desidera che l’applicazione faccia.
 
-Il team di 4 sviluppatori si pone come obiettivo il realizzare un gioco 2D in stile 8bit con il titolo ``Il Signore delle chiavi''. Lo scopo del gioco è semplice: il giocatore, pilotando un guerriero, esplora un ambiente al fine di trovare 3 chiavi ed un portale (aperto dalle suddette). Durante la ricerca, può imbattersi in gruppi di nemici che pattugliano determinate aree e che deve sconfiggere per sopravvivere. Ne esistono di due tipologie: 
+Il team di 4 sviluppatori si pone come obiettivo il realizzare un gioco 2D in stile 8bit con il titolo ``Il Signore delle chiavi''. Lo scopo del gioco è semplice: il giocatore, pilota un guerriero, esplorando un ambiente al fine di trovare 3 chiavi ed un portale (aperto dalle suddette) per accedere al livello successivo.
+
+L'ultimo livello è identificato da un trofeo al posto di un portale, anch'esso sbloccabile trovando 3 chiavi.
+
+La mappa è pattugliata da gruppi di nemici da sconfiggere per sopravvivere. Ne esistono di due tipologie: 
 \begin{itemize}
-  \item Nemico ``base'', che pattuglia la zona principale della mappa;
-  \item ``Miniboss'', ovvero un nemico con statistiche maggiorate(vita/danno/velocità...), solitamente a guardia delle chiavi.
+  \item \textbf{Nemico normale}: che si trova nella zona principale della mappa;
+  \item \textbf{Miniboss}: ovvero un nemico con statistiche maggiorate(vita/danno/velocità...), solitamente a guardia delle chiavi.
 \end{itemize}
 
 Le chiavi si trovano all'interno di forzieri locati a loro volta dentro dei dungeon (altri ambienti disaccoppiati dall'ambiente di partenza), ad esempio:
@@ -40,9 +44,11 @@ Le chiavi si trovano all'interno di forzieri locati a loro volta dentro dei dung
   \item Casa, accessibile attraverso una porta;
   \item Labirinto, accessibile attraverso la sua entrata.
 \end{itemize}
-Non vi è un ordine predefinito di ritrovamento, il giocatore ha facoltà di trovare portale o chiavi nell'ordine che preferisce. Inoltre esistono i seguenti tipi di oggetti interagibili:
+Non vi è un ordine predefinito di ritrovamento, il giocatore ha facoltà di trovare portale o chiavi nell'ordine che preferisce. 
+
+Esistono i seguenti tipi di oggetti interagibili:
 \begin{enumerate}
-  \item Trasportabili dal giocatore, a loro volta differenziati in:
+  \item Trasportabili dal giocatore:
   \begin{itemize}
     \item Consumabili: ad esempio delle pozioni; 
     \item Di missione: le 3 chiavi;
@@ -51,7 +57,7 @@ Non vi è un ordine predefinito di ritrovamento, il giocatore ha facoltà di tro
   \item Non Trasportabili: forzieri presenti nella mappa che contengono altri oggetti, porta di una casa, portale della vittoria.
 \end{enumerate}
 
-All'inizio del gioco al giocatore viene fornito uno scudo ed una spada. Se la vita viene esaurita, il gioco finisce per game over.
+All'inizio del gioco al giocatore viene fornito uno scudo ed una spada. Ovviamente, se la vita viene esaurita, il gioco finisce per game over.
 
 \section{Requisiti}
 
@@ -62,15 +68,16 @@ Il gioco deve garantire le seguenti meccaniche:
   \item Un nemico si muove in percorsi definiti e quando il guerriero entra nel suo raggio d'azione, procede in quella direzione. 
   \item I nemici ``base'' hanno armi diverse e, una volta sconfitti, hanno la possibilità di lasciare a terra una pozione;
   \item I Miniboss hanno armi ``speciali'': se sconfitti, lasciano cadere a terra l'arma che hanno equipaggiata;
-  \item La pozione può essere consumata dal giocatore per recuperare una quantità di salute;
+  \item La pozione può essere consumata dal giocatore per recuperare una quantità di salute, con un limite di 10 trasportabili in un dato momento;
   \item Il portale non può aprirsi con meno di 3 chiavi;
   \item All'attivazione, lo scudo garantisce un'invulnerabilità di 1 secondo;
   \item Il giocatore:
   \begin{itemize}
-    \item Può eseguire 4 azioni principali: attacco, difesa, interazione, movimento;
+    \item Può eseguire 5 azioni principali: usare oggetti(\texttt{CarriableItem}), attacco, difesa, interazione(\texttt{NonCarryableItem}), movimento;
     \item Può raccogliere le armi e le pozioni lasciate a terra dai nemici;
     \item Può lasciare a terra l'arma equipaggiata ma non lo scudo;
     \item Non può avere più di un'arma equipaggiata;
+    \item Le casse sparse per la mappa rilasciano da una a 3 pozioni all'apertura;
     \item Non può rimuovere lo scudo dall'inventario;
     \item Può utilizzare le armi per attaccare i nemici a portata dell'arma.
     \item Quando muore viene riportato in posizione iniziale ed il livello viene resettato.
@@ -86,8 +93,6 @@ Il gioco deve garantire le seguenti meccaniche:
   Il motore di gioco:
   \begin{itemize}
     \item Deve garantire il corretto spostamento del giocatore gestendo le collisioni;
-    \item 
-    \item Gestisce in maniera corretta i suoni.
   \end{itemize}
 \end{itemize}
 
@@ -108,7 +113,10 @@ Inoltre il motore di gioco deve garantire:
 È possibile identificare le entità che entrano in gioco con il loro insieme specifico di azioni:
 \begin{itemize}
   \item \texttt{Player} che modella il giocatore;
-  \item \texttt{Enviroment} che si occupa di tutto ciò che riguarda la mappa di gioco e la generazione/rimozione di oggetti e nemici;
+  \item \texttt{Environment} che si occupa di tutto ciò che riguarda la mappa di gioco e la generazione/rimozione di oggetti e nemici;
+  \item \texttt{Tile} che modella la singola unità di movimento della mappa di gioco;
+  \item \texttt{GameState} che gestisce lo stato complessivo di gioco; 
+  \item \texttt{SoundManager} che gestisce i suoni di gioco e riceve input da tutti;
   \item \texttt{CarryableItem} che identifica gli oggetti dell'inventario;
   \item \texttt{NonCarryableItem} che modella gli oggetti dell'ambiente;
   \item \texttt{GameState} che comunica all'environment lo stato di gioco.
@@ -116,16 +124,17 @@ Inoltre il motore di gioco deve garantire:
 
 Sia Player che Enemy hanno in comune la capacità di muoversi, attaccare, lasciare a terra un oggetto e prendere danno, con opportune accortezze:
 \begin{itemize}
-  \item Il Player aggiunge delle azioni di \texttt{block()}, \texttt{interact()}, \texttt{heal()};
+  \item Il Player aggiunge delle azioni di \texttt{block()}, \texttt{interact()}, \texttt{heal()} ed usare \texttt{drop} alla pressione di un bottone;
   \item Il nemico richiama l'azione \texttt{drop()} solo alla morte.
+  \item Il metodo \texttt{takeDamage} si occupa del calcolo delle statistiche.
 \end{itemize}
 Si evidenzia la distinzione tra gli oggetti \texttt{CarryableItem} e \texttt{NonCarryableItem} che hanno comportamenti differenti in funzione al loro ruolo:
 \begin{itemize}
-  \item \texttt{NonCarryableItem}: tramite \texttt{interaction()} comunica l'apertura di forziere o l'ingresso in uno scenario;
+  \item \texttt{NonCarryableItem}: tramite \texttt{interact()} comunica l'apertura di forziere o l'ingresso in uno scenario;
   \item \texttt{CarryableItem}: 
   \begin{itemize}
-    \item Tramite \texttt{getCount()} indica il numero di oggetti dello stesso tipo equipaggiati da una determinata Entità;
-    \item Tramite \texttt{effect()} produce un effetto su Enemy o Player (aumento di salute, danno).
+    \item \texttt{use} indica l'utilizzo dell'oggetto ;
+    \item Tramite \texttt{effect()} produce un effetto su Enemy o Player (aumento di salute o di una statistica).
   \end{itemize}
 \end{itemize}
 \begin{figure}[htbp]
@@ -136,6 +145,17 @@ Si evidenzia la distinzione tra gli oggetti \texttt{CarryableItem} e \texttt{Non
       skinparam classAttributeIconSize 0
       left to right direction
       scale 0.75
+      
+      interface Tile {
+        +isWalkable()
+        +onStep()
+      }
+
+      interface SoundManager{
+        +playEffect()
+        +playMusic()
+        +stopAll()
+      }
 
       interface Entity {
         +attack()
@@ -147,26 +167,29 @@ Si evidenzia la distinzione tra gli oggetti \texttt{CarryableItem} e \texttt{Non
 
       interface Player {
           +block()
+          +interact()
+          +pickUp()
           +drop()
-          +heal()
+          +useItem()
           +interact()
       }
 
       interface CarryableItem {
-          +getCount()
-          +effect()
+          +use()
+          +applyEffect()
       }
 
       interface NonCarryableItem {
-          +interaction()
+          +interact()
       }
 
       interface Environment {
           +playerSpawn()
           +itemSpawn()
           +enemySpawn()
-          +deSpawn()
+          +despawn()
           +changeScenario()
+          checkCollision()
       }
 
       interface Enemy {
@@ -174,19 +197,31 @@ Si evidenzia la distinzione tra gli oggetti \texttt{CarryableItem} e \texttt{Non
       }
 
       interface GameState {
-          +resetLevel()
           +pause()
           +resume()
           +exit()
       }
 
-      GameState "1" --> "1" Environment
+      interface GameLevel {
+        +start()
+        +reset()
+        +checkVictory()
+      }
+
       Environment "1" o-- "1..*" Entity
-      Entity "0..*" <|-- "1" Player : extends
-      Entity "0..*" <|-- "1" Enemy
+      Environment "1" <-- "1..*" Tile : composto da
       Environment "1" o-- "0..*" NonCarryableItem
-      Enemy "0..*" ..> "1" CarryableItem
-      Player "1" ..> "0..*" CarryableItem
+      Environment <-- GameLevel : gestisce
+      Entity  <|-- Player
+      Entity  <|-- Enemy
+      Enemy "0..*" ..> "1" CarryableItem : usa
+      Player "1" ..> "0..*" CarryableItem : usa
+      Player "1" ..> NonCarryableItem : interagisce
+      SoundManager <.. CarriableItem : usa
+      SoundManager <.. Environment : usa
+      SoundManager <.. GameLevel : usa
+      SoundManager <.. Entity : usa
+      GameLevel "1" o-- "1" GameState
 
       @enduml
   \end{plantuml}
@@ -204,12 +239,12 @@ Si evidenzia la distinzione tra gli oggetti \texttt{CarryableItem} e \texttt{Non
 
 \chapter{Design}
 
-% Template di Esempio di codice
-\begin{mintedcodebox}{java}{Esempio di funzione in java}
-  public class Esempio() {
-    System.out.println("Banana");
-  }
-\end{mintedcodebox}
+% Template di Esempio di codice -> non necessario
+% \begin{mintedcodebox}{java}{Esempio di funzione in java}
+%   public class Esempio() {
+%     System.out.println("Banana");
+%   }
+% \end{mintedcodebox}
 
 \section{Architettura}
 
