@@ -116,7 +116,7 @@ Inoltre il motore di gioco deve garantire:
   \item \texttt{Environment} che si occupa di tutto ciò che riguarda la mappa di gioco e la generazione/rimozione di oggetti e nemici;
   \item \texttt{Tile} che modella la singola unità di movimento della mappa di gioco;
   \item \texttt{GameState} che gestisce lo stato complessivo di gioco; 
-  \item \texttt{SoundManager} che gestisce i suoni di gioco e riceve input da tutti;
+  \item \texttt{SoundManager} che gestisce i suoni di gioco e riceve lo stato dalle altre entità;
   \item \texttt{CarryableItem} che identifica gli oggetti dell'inventario;
   \item \texttt{NonCarryableItem} che modella gli oggetti dell'ambiente;
   \item \texttt{GameState} che comunica all'environment lo stato di gioco.
@@ -144,7 +144,7 @@ Si evidenzia la distinzione tra gli oggetti \texttt{CarryableItem} e \texttt{Non
       !theme plain
       skinparam classAttributeIconSize 0
       left to right direction
-      scale 0.75
+      scale 0.5
       
       interface Tile {
         +isWalkable()
@@ -152,8 +152,8 @@ Si evidenzia la distinzione tra gli oggetti \texttt{CarryableItem} e \texttt{Non
       }
 
       interface SoundManager{
-        +playEffect()
-        +playMusic()
+        +playEffect(  )
+        +playMusic( )
         +stopAll()
       }
 
@@ -166,30 +166,30 @@ Si evidenzia la distinzione tra gli oggetti \texttt{CarryableItem} e \texttt{Non
       }
 
       interface Player {
-          +block()
+          +block() 
           +interact()
           +pickUp()
-          +drop()
-          +useItem()
-          +interact()
+          +drop() 
+          +useItem( )
+          +interact( )
       }
 
       interface CarryableItem {
           +use()
-          +applyEffect()
+          +applyEffect( )
       }
 
       interface NonCarryableItem {
-          +interact()
+          +interact( )
       }
 
       interface Environment {
-          +playerSpawn()
-          +itemSpawn()
-          +enemySpawn()
-          +despawn()
-          +changeScenario()
-          checkCollision()
+        +playerSpawn()
+        +itemSpawn()
+        +enemySpawn()
+        +despawn() 
+        +changeScenario()
+        +checkCollision()
       }
 
       interface Enemy {
@@ -217,7 +217,7 @@ Si evidenzia la distinzione tra gli oggetti \texttt{CarryableItem} e \texttt{Non
       Enemy "0..*" ..> "1" CarryableItem : usa
       Player "1" ..> "0..*" CarryableItem : usa
       Player "1" ..> NonCarryableItem : interagisce
-      SoundManager <.. CarriableItem : usa
+      SoundManager <.. CarryableItem : usa
       SoundManager <.. Environment : usa
       SoundManager <.. GameLevel : usa
       SoundManager <.. Entity : usa
@@ -247,6 +247,68 @@ Si evidenzia la distinzione tra gli oggetti \texttt{CarryableItem} e \texttt{Non
 % \end{mintedcodebox}
 
 \section{Architettura}
+
+% Vista l'adattabilità del pattern MVC, abbiamo deciso di implementare una sua versione che controlli l'andamento del videogioco, distinguendolo nelle sue parti:
+% \begin{itemize}
+%   \item \texttt{GameLoop}
+%   \item \texttt{GamePanel}
+%   \item \texttt{GameLogic}
+% \end{itemize}
+
+% \begin{figure}[htbp]
+%   \centering
+%   \begin{plantuml}
+%       @startuml
+%       !theme plain
+%       skinparam classAttributeIconSize 0
+%       left to right direction
+%       scale 0.5
+
+%     interface GameLoop {
+%       +getPanel()
+%       +getLogic()
+%     }
+
+%     Interface GameLogic {
+
+%     }
+
+%     Interface GamePanel {
+
+%     }
+
+%     interface SoundManager {
+
+%     }
+
+%     interface GameLevel {
+
+%     }
+
+%     interface GameState {
+
+%     }
+
+%     interface Entity {
+
+%     }
+
+%     GameLoop --> GamePanel
+%     GameLoop --> GameLogic
+%     GameLoop <.. GamePanel
+%     GameLoop <-- SoundManager 
+%     GameLoop <-- GameState 
+%     GameLoop <-- GameLevel 
+%     GameLogic <.. GamePanel
+
+%   \end{plantuml}
+% \end{figure}
+
+\subsection{Model}
+
+\subsection{View}
+
+\subsection{Controller}
 
 \section{Design dettagliato}
 % Ognuno scrive nel proprio file la propria porzione utilizzando le direttive ereditate dal main
