@@ -1,1 +1,60 @@
-\subsection{Luca}
+\subsection{Martinangeli Luca}
+
+Dai requisiti funzionali stilati si vuole dare la possibilità al giocatore di mettere in pausa il gioco e/o di ricominciare il livello a piacimento, come anche di uscire dal gioco\footnote{Perdendo i progressi acquisiti}. 
+
+Troviamo le funzioni disaccoppiate: un'entità \texttt{GameLevel} gestisce l'esecuzione del livello, secondo le direttive indicate da \texttt{GameState}, che pilota l'andamento non solo ricevendo un input da parte dell'utente ma può essere estendibile da un'entità \texttt{GameStateTest}, utile appunto al testing.
+
+Nel gioco sono identificabili due fasi in cui \texttt{GameState} deve operare:
+\begin{itemize}
+  \item \texttt{PLAYING}: condizione in cui tutto prosegue normalmente;
+  \item \texttt{PAUSED} descrive tutte le casistiche in cui il gioco viene interrotto per una qualche ragione:
+  \begin{itemize}
+    \item \texttt{VICTORY};
+    \item \texttt{GAME OVER};
+    \item \texttt{MENU};
+    \item \texttt{EXIT}.
+  \end{itemize}
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{plantuml}
+@startuml
+!theme plain
+skinparam classAttributeIconSize 0
+left to right direction
+scale 0.75
+
+interface GameLoop {
+  +isRunning(running: boolean)
+  +isPaused(paused: GameState)
+}
+
+interface GameLevel {
+  +start()
+  +reset()
+  +checkVictory()
+}
+
+class GameState {
+  -state
+  +getState()
+  +setState()
+  +pause()
+  +restart()
+  +exit()
+}
+
+interface GameStateTest {
+  +pauseTest()
+  +restartTest()
+  +exitTest()
+}
+
+GameState "1" --o "1" GameLoop
+GameState "1" ..> "1" GameLevel : usa
+GameState "1" <|-- "1" GameStateTest
+
+@enduml
+  \end{plantuml}
+\end{figure}
