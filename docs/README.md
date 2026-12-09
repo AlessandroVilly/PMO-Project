@@ -37,5 +37,7 @@ Per la compilazione è sufficiente l'esecuzione dei seguenti comandi:
 ... /PMO-Project/docs/build> latexmk
 ```
 
+In caso di successo, il pdf generato verrà copiato nella cartella superiore, allo stesso livello di `/docs`.
+
 ## Troubleshooting
 In caso di errori in fase di compilazione, verificare il contenuto del file di log situato nella cartella `/docs/build/aux`. Basta aprirlo e cercare una riga che contiene "Error" nel nome per verificare la mancata compilazione.
